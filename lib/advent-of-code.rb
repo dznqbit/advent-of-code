@@ -122,7 +122,7 @@ func readInput() string {
 		fmt.Println("Error:", err)
 	}
 
-	return strings.Join(lines, "")
+	return strings.Trim(strings.Join(lines, ""), "\n")
 }
 
 func main() {
