@@ -33,6 +33,7 @@ if File.directory?(project_path = date.project_path)
   command = case(language)
   when :go then "cat #{absolute_input_path} | go run main.go"
   when :javascript then "if [ ! -d node_modules ]; then npm i; fi; cat #{absolute_input_path} | node main.js"
+  when :lua then "cat #{absolute_input_path} | lua src/main.lua"
   when :python then "cat #{absolute_input_path} | python3 main.py"
   when :rust then "cat #{absolute_input_path} | cargo run --quiet"
   when :swift then "cat #{absolute_input_path} | swift run"

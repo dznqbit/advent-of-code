@@ -6,7 +6,8 @@ module AdventOfCode
     py: :python,
     rb: :ruby,
     rs: :rust,
-    ts: :typescript
+    ts: :typescript,
+    lua: :lua
   }
 
   Date = Struct.new(:year, :day) do
@@ -83,6 +84,7 @@ module AdventOfCode
   def detect_language(d)
     case
     when File.exist?(File.join(d, 'main.go')) then :go
+    when File.exist?(File.join(d, 'lua')) then :lua
     when File.exist?(File.join(d, 'src', 'main.rs')) then :rust
     when File.exist?(File.join(d, 'Package.swift')) then :swift
     when File.exist?(File.join(d, 'main.py')) then :python
@@ -193,6 +195,22 @@ input = __stdin__.read()
 print(input)
 END
         File.open("main.py", 'w+') { |f| f.write(python_boilerplate) }
+      end
+
+    when :lua
+      Proc.new do |project_path, date|
+        FileUtils.cd(project_path)
+        `luarocks init`
+        lua_boilerplate = <<END
+-- #{date.advent_of_code_url}
+local input = io.read("*all")
+
+print(string.format("Input: %s\\n", input))
+print(string.format("Pt 1: %s", "???"))
+print(string.format("Pt 2: %s", "???"))
+END
+        FileUtils.mkdir("src")
+        File.open("src/main.lua", 'w+') { |f| f.write(lua_boilerplate) }
       end
 
     when :ruby
